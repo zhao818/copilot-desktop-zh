@@ -22,11 +22,23 @@ function buildPayload() {
     "      const parent = n.parentElement;" +
     "      if (!parent || parent.closest('pre, code, script, style, textarea, [contenteditable=\"true\"]')) continue;" +
     "      const t = n.textContent.trim();" +
-    "      if (!t || t.length > 400 || t.length < 2) continue;" +
+    "      if (!t || t.length > 1500 || t.length < 2) continue;" +
     "      if (DICT.texts[t] !== undefined) {" +
     "        if (n.nodeValue.trim() !== DICT.texts[t]) { n.nodeValue = DICT.texts[t]; replaced++; }" +
     "        continue;" +
     "      }" +
+    "      let preHit = false;" +
+    "      ['MCP Servers · ', 'MCP 服务器 · '].forEach(function (pre) {" +
+    "        if (t.indexOf(pre) === 0) {" +
+    "          const rest = t.slice(pre.length).trim();" +
+    "          if (rest && DICT.texts[rest] !== undefined) {" +
+    "            const nv = 'MCP 服务器 · ' + DICT.texts[rest];" +
+    "            if (n.nodeValue !== nv) { n.nodeValue = nv; replaced++; }" +
+    "            preHit = true;" +
+    "          }" +
+    "        }" +
+    "      });" +
+    "      if (preHit) continue;" +
     "      let tcount = 0, s = parent.firstChild;" +
     "      while (s) { if (s.nodeType === 3 && s.textContent.trim()) tcount++; s = s.nextSibling; }" +
     "      if (tcount > 1) continue;" +
