@@ -1014,7 +1014,30 @@
     "When your branch has diverged, incoming changes are merged in with a merge commit.": "当你的分支发生分叉时,传入的更改将通过合并提交合并进来。",
     "When your branch has diverged, your local commits are replayed on top of incoming changes.": "当你的分支发生分叉时,你的本地提交将在传入更改之上重放。",
     "Access your sessions from GitHub web and mobile. Use": "从 GitHub 网页和手机访问你的会话。使用",
-    "to toggle per session.": "按会话切换。"
+    "to toggle per session.": "按会话切换。",
+    "Not completed.": "未完成。",
+    "A speech-to-text model is required to record. Download one from voice settings to get started.": "录制需要语音转文字模型。请先从语音设置下载一个。",
+    "Ask anything or paste a URL. Use / for commands, & sessions, # issues…": "随意提问或粘贴 URL。输入 / 查看命令，& 查看会话，# 查看 Issue…",
+    "Available after you open a pull request": "打开拉取请求后可用",
+    "Available when a repository session has changes and no open pull request": "当仓库会话有变更且没有待处理的拉取请求时可用",
+    "Build a custom canvas with /create-canvas": "用 /create-canvas 构建自定义画布",
+    "Completed ·": "已完成 ·",
+    "Connect your tools and add skills": "连接工具并添加技能",
+    "Create a pull request": "创建拉取请求",
+    "Create your own canvas": "创建自己的画布",
+    "Customize the app": "自定义应用",
+    "Get started": "开始使用",
+    "Getting started progress": "入门进度",
+    "Mode:": "模式:",
+    "Model and reasoning:": "模型和推理:",
+    "More": "更多",
+    "New session, Ctrl + N. New chat, Ctrl + Shift + N.": "新建会话，Ctrl + N。新建聊天，Ctrl + Shift + N。",
+    "No projects yet": "暂无项目",
+    "Open voice settings": "打开语音设置",
+    "Set up voice dictation": "设置语音听写",
+    "Turn on agent merge": "开启智能体合并",
+    "of": "/",
+    "complete": "已完成"
   },
   "textPatterns": [
     [
@@ -1367,7 +1390,20 @@
     "Add server": "添加服务器",
     "Account actions": "账户操作",
     "Top-level directories to exclude, e.g. assets, vendor": "要排除的顶级目录,例如 assets、vendor",
-    "%username%-": "%username%-"
+    "%username%-": "%username%-",
+    "Typeahead menu": "预输入菜单",
+    "Add context & more": "添加上下文及更多",
+    "Back, Ctrl + Left bracket": "返回, Ctrl + [",
+    "Create a pull request": "创建拉取请求",
+    "Create your own canvas": "创建自己的画布",
+    "Customize the app": "自定义应用",
+    "Default, model and reasoning, Ctrl + Shift + E": "默认, 模型和推理, Ctrl + Shift + E",
+    "Dismiss getting started checklist": "关闭入门清单",
+    "Forward, Ctrl + Right bracket": "前进, Ctrl + ]",
+    "New project, Ctrl + Alt + Shift + N": "新建项目, Ctrl + Alt + Shift + N",
+    "New session": "新建会话",
+    "Set up voice dictation": "设置语音听写",
+    "Turn on agent merge": "开启智能体合并"
   },
   "attrPatterns": [
     [
@@ -1578,6 +1614,36 @@
     [
       "^(.+), edit shortcut for (.+)$",
       ", 编辑快捷键: ",
+      ""
+    ],
+    [
+      "^(.+)\\. repository\\. Additional actions available, press tab to explore\\.$",
+      "$1。仓库，按 Tab 键浏览更多操作。",
+      ""
+    ],
+    [
+      "^(.+)\\. folder\\. Additional actions available, press tab to explore\\.$",
+      "$1。文件夹，按 Tab 键浏览更多操作。",
+      ""
+    ],
+    [
+      "^Create session from pull requests, branches, or issues in (.+)$",
+      "在 $1 中从拉取请求、分支或 Issue 创建会话",
+      ""
+    ],
+    [
+      "^(.+), open user menu$",
+      "$1，打开用户菜单",
+      ""
+    ],
+    [
+      "^Open repository (.+)$",
+      "打开仓库 $1",
+      ""
+    ],
+    [
+      "^Repository: (.+)$",
+      "仓库: $1",
       ""
     ]
   ],
