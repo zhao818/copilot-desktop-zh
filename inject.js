@@ -3,6 +3,8 @@ const fs = require('fs');
 const path = require('path');
 const http = require('http');
 const DICT_PATH = path.join(__dirname, 'dictionary.json');
+// Debug port can be overridden: node inject.js 9333 (must match launcher's COPILOT_CDP_PORT)
+const CDP_PORT = Number(process.argv[2]) || 9222;
 
 function buildPayload() {
   const DICT = JSON.parse(fs.readFileSync(DICT_PATH, 'utf8'));
@@ -77,7 +79,7 @@ function buildPayload() {
 
 function getTargets() {
   return new Promise((resolve, reject) => {
-    http.get('http://127.0.0.1:9222/json', (res) => {
+    http.get('http://127.0.0.1:' + CDP_PORT + '/json', (res) => {
       let d = ''; res.on('data', (c) => d += c); res.on('end', () => { try { resolve(JSON.parse(d)); } catch (e) { resolve([]); } });
     }).on('error', () => resolve([]));
   });
@@ -109,11 +111,16 @@ async function loop() {
   while (true) {
     const payload = buildPayload();
     const targets = await getTargets();
-    const page = targets.find(t => t.type === 'page');
-    if (page && page.webSocketDebuggerUrl) {
-      const r = await injectOnce(page.webSocketDebuggerUrl, payload);
-      const now = Date.now();
-      if (now - lastLog > 10000) { console.log('[copilot-zh] ' + new Date().toLocaleTimeString() + ' apply: ' + r); lastLog = now; }
+    // Inject into every page target (newer Copilot opens main window + canvas pages).
+    const pages = targets.filter(t => t.type === 'page' && t.webSocketDebuggerUrl);
+    let results = [];
+    for (const page of pages) {
+      results.push(await injectOnce(page.webSocketDebuggerUrl, payload));
+    }
+    const now = Date.now();
+    if (pages.length && now - lastLog > 10000) {
+      console.log('[copilot-zh] ' + new Date().toLocaleTimeString() + ' apply: ' + results.join(', '));
+      lastLog = now;
     }
     await new Promise(r => setTimeout(r, 3000));
   }
